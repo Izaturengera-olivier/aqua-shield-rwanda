@@ -1,0 +1,105 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}Flood Risk Map — AquaShield Rwanda{% endblock %}
+
+{% block content %}
+<div class="main-content" style="max-width:100%;padding:24px 32px;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+    <div>
+      <h2 style="color:#03045e;font-size:1.5rem;font-weight:800;">🗺️ Kigali Flood Risk Map</h2>
+      <p style="color:#666;font-size:0.9rem;">GIS-based spatial analysis of flood-prone zones and community reports</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <span style="background:#fde8ea;color:#e63946;padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:700;">🔴 High Risk</span>
+      <span style="background:#fff3e0;color:#e65100;padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:700;">🟠 Medium Risk</span>
+      <span style="background:#e8f5e9;color:#1b5e20;padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:700;">🟢 Low Risk</span>
+      <span style="background:#e3f2fd;color:#0d47a1;padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:700;">📍 Community Report</span>
+    </div>
+  </div>
+
+  <div class="two-col" style="align-items:start;max-width:1400px;margin:0 auto;">
+    <div class="card" style="grid-column:1/3;">
+      <div class="card-body" style="padding:10px;">
+        <div id="flood-map" style="height:520px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZONE LIST TABLE -->
+  <div style="margin-top:28px;max-width:1400px;margin-left:auto;margin-right:auto;">
+    <div class="card">
+      <div class="card-header">📋 Monitored Flood Zones — Kigali</div>
+      <div class="card-body" style="padding:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Zone Name</th>
+              <th>Risk Level</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for zone in flood_zones %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td><strong>{{ zone.name }}</strong></td>
+              <td><span class="risk-badge risk-{{ zone.risk_level }}">{{ zone.risk_level }}</span></td>
+              <td>{{ zone.description }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const floodMap = L.map('flood-map').setView([-1.9441, 30.0619], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors', maxZoom: 18
+}).addTo(floodMap);
+
+const floodZones = {{ flood_zones_json|safe }};
+const reportsData = {{ reports_json|safe }};
+const waterPoints = {{ water_points_json|safe }};
+
+const riskColor = { 'High': '#e63946', 'Medium': '#f4a261', 'Low': '#2dc653' };
+
+floodZones.forEach(zone => {
+  if (zone.coordinates && zone.coordinates.length) {
+    L.polygon(zone.coordinates, {
+      color: riskColor[zone.risk_level] || '#0077b6',
+      fillColor: riskColor[zone.risk_level] || '#0077b6',
+      fillOpacity: 0.32,
+      weight: 2.5
+    }).bindPopup(`<b>${zone.name}</b><br>Risk Level: <b style="color:${riskColor[zone.risk_level]}">${zone.risk_level}</b><br><small>${zone.description}</small>`)
+      .addTo(floodMap);
+  }
+});
+
+const reportIcon = (type) => {
+  const colors = { 'Flood': '#1565c0', 'Blocked drainage': '#f57f17', 'Water contamination': '#880e4f' };
+  return L.divIcon({
+    html: `<div style="background:${colors[type]||'#333'};width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.4);"></div>`,
+    className: '', iconSize: [12, 12], iconAnchor: [6, 6]
+  });
+};
+
+reportsData.forEach(r => {
+  L.marker([r.latitude, r.longitude], { icon: reportIcon(r.report_type) })
+    .bindPopup(`<b>${r.report_type}</b><br>📍 ${r.location}<br><small>${r.notes}</small>`)
+    .addTo(floodMap);
+});
+
+waterPoints.forEach(wp => {
+  const c = wp.status === 'Safe' ? '#2dc653' : wp.status === 'Unsafe' ? '#e63946' : '#f4a261';
+  L.circleMarker([wp.latitude, wp.longitude], { radius: 7, color: c, fillOpacity: 0.85 })
+    .bindPopup(`<b>${wp.name}</b><br>💧 Status: <b>${wp.status}</b>`)
+    .addTo(floodMap);
+});
+</script>
+{% endblock %}

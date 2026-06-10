@@ -1,0 +1,41 @@
+{% extends 'dashboard/admin/base.html' %}
+
+{% block title %}{{ action }} Flood Zone{% endblock %}
+{% block page_title %}🌊 {{ action }} Flood Zone{% endblock %}
+
+{% block content %}
+<div class="admin-card" style="max-width:620px;">
+  <div class="admin-card-header">{{ action }} Flood Zone</div>
+  <div class="admin-card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Zone Name</label>
+        <input type="text" name="name" value="{{ zone.name|default:'' }}" placeholder="e.g. Nyamirambo Flood Corridor" required>
+      </div>
+      <div class="form-group">
+        <label>Risk Level</label>
+        <select name="risk_level" required>
+          <option value="">— Select risk level —</option>
+          <option value="High" {% if zone.risk_level == 'High' %}selected{% endif %}>🔴 High</option>
+          <option value="Medium" {% if zone.risk_level == 'Medium' %}selected{% endif %}>🟠 Medium</option>
+          <option value="Low" {% if zone.risk_level == 'Low' %}selected{% endif %}>🟢 Low</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" rows="3" placeholder="Describe this zone...">{{ zone.description|default:'' }}</textarea>
+      </div>
+      <div class="form-group">
+        <label>Coordinates (JSON array of [lat, lng] pairs)</label>
+        <textarea name="coordinates" rows="4" placeholder='e.g. [[-1.949, 30.061], [-1.953, 30.065], [-1.955, 30.057]]' required>{{ zone.coordinates|default:"[]" }}</textarea>
+        <small style="color:#888;font-size:0.78rem;">Each point is [latitude, longitude]. Minimum 3 points to draw a polygon.</small>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button type="submit" class="btn btn-primary">💾 Save Zone</button>
+        <a href="{% url 'dashboard:admin_flood_zones' %}" class="btn" style="background:#e0e0e0;color:#333;">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

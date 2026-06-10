@@ -1,0 +1,46 @@
+{% extends 'dashboard/admin/base.html' %}
+
+{% block title %}{{ action }} Water Point{% endblock %}
+{% block page_title %}💧 {{ action }} Water Point{% endblock %}
+
+{% block content %}
+<div class="admin-card" style="max-width:560px;">
+  <div class="admin-card-header">{{ action }} Water Point</div>
+  <div class="admin-card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ point.name|default:'' }}" placeholder="e.g. Kigali Safe Water Station 1" required>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select name="status" required>
+          <option value="">— Select status —</option>
+          <option value="Safe" {% if point.status == 'Safe' %}selected{% endif %}>✅ Safe</option>
+          <option value="At risk" {% if point.status == 'At risk' %}selected{% endif %}>⚠️ At Risk</option>
+          <option value="Unsafe" {% if point.status == 'Unsafe' %}selected{% endif %}>❌ Unsafe</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <label>Latitude</label>
+          <input type="number" name="latitude" step="any" value="{{ point.latitude|default:'-1.9441' }}" required>
+        </div>
+        <div class="form-group">
+          <label>Longitude</label>
+          <input type="number" name="longitude" step="any" value="{{ point.longitude|default:'30.0619' }}" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" rows="3" placeholder="Describe this water point...">{{ point.description|default:'' }}</textarea>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button type="submit" class="btn btn-primary">💾 Save Water Point</button>
+        <a href="{% url 'dashboard:admin_water_points' %}" class="btn" style="background:#e0e0e0;color:#333;">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

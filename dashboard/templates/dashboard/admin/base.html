@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Panel{% endblock %} — AquaShield Rwanda</title>
+  <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+  <style>
+    body { display:flex; flex-direction:column; min-height:100vh; background:#f0f4f8; }
+
+    .admin-layout { display:flex; flex:1; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px; min-height: 100vh;
+      background: linear-gradient(180deg, #03045e 0%, #0077b6 100%);
+      color: #fff; flex-shrink: 0;
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; height: 100vh;
+      z-index: 100; overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      padding: 22px 20px 16px;
+      font-size: 1.1rem; font-weight: 800;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .sidebar-brand span { color: #00b4d8; }
+
+    .sidebar-section {
+      padding: 14px 20px 4px;
+      font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .sidebar nav a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 20px;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none; font-size: 0.9rem;
+      border-left: 3px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .sidebar nav a:hover, .sidebar nav a.active {
+      background: rgba(255,255,255,0.12);
+      border-left-color: #00b4d8;
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      margin-top: auto; padding: 16px 20px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.82rem; color: rgba(255,255,255,0.55);
+    }
+
+    .sidebar-footer a { color: #e63946; font-weight: 700; text-decoration: none; }
+
+    /* MAIN */
+    .admin-main { margin-left: 240px; flex: 1; display: flex; flex-direction: column; }
+
+    .admin-topbar {
+      background: #fff;
+      padding: 0 28px;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      position: sticky; top: 0; z-index: 50;
+    }
+
+    .admin-topbar h1 { font-size: 1.05rem; font-weight: 700; color: #03045e; }
+    .admin-topbar .topbar-right { display:flex; align-items:center; gap:14px; font-size:0.88rem; color:#555; }
+    .admin-topbar .topbar-right strong { color: #0077b6; }
+
+    .admin-body { padding: 28px; flex: 1; }
+
+    /* MESSAGES */
+    .msg-success {
+      background: #e8f5e9; color: #1b5e20;
+      padding: 12px 18px; border-radius: 8px;
+      margin-bottom: 18px; border-left: 4px solid #2dc653;
+      font-size: 0.92rem;
+    }
+    .msg-error {
+      background: #fde8ea; color: #b71c1c;
+      padding: 12px 18px; border-radius: 8px;
+      margin-bottom: 18px; border-left: 4px solid #e63946;
+      font-size: 0.92rem;
+    }
+
+    /* ADMIN TABLE */
+    .admin-table-wrap { overflow-x: auto; }
+    .admin-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    .admin-table th { background:#f0f4f8; color:#03045e; padding:11px 14px; text-align:left; font-weight:700; }
+    .admin-table td { padding:11px 14px; border-bottom:1px solid #e8edf3; vertical-align:middle; }
+    .admin-table tr:last-child td { border-bottom:none; }
+    .admin-table tr:hover td { background:#f7fafc; }
+
+    /* ADMIN CARD */
+    .admin-card { background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.06); overflow:hidden; margin-bottom:24px; }
+    .admin-card-header {
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #03045e, #0077b6);
+      color: #fff; font-weight: 700; display:flex; align-items:center; justify-content:space-between;
+    }
+    .admin-card-body { padding: 20px; }
+
+    /* ADMIN STATS */
+    .admin-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:16px; margin-bottom:28px; }
+    .admin-stat {
+      background:#fff; border-radius:12px; padding:18px 16px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.06);
+      display:flex; align-items:center; gap:14px;
+      border-left:4px solid #0077b6;
+    }
+    .admin-stat.red { border-color:#e63946; }
+    .admin-stat.green { border-color:#2dc653; }
+    .admin-stat.orange { border-color:#f4a261; }
+    .admin-stat .as-num { font-size:1.7rem; font-weight:800; color:#0077b6; }
+    .admin-stat.red .as-num { color:#e63946; }
+    .admin-stat.green .as-num { color:#2dc653; }
+    .admin-stat.orange .as-num { color:#f4a261; }
+    .admin-stat .as-label { font-size:0.75rem; color:#888; text-transform:uppercase; letter-spacing:0.4px; }
+    .admin-stat .as-icon { font-size:1.8rem; }
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="{% static 'dashboard/logo.jpeg' %}" alt="AquaShield Logo" style="height:36px;width:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);flex-shrink:0;">
+      <div><span>Aqua</span>Shield<br><small style="font-weight:400;font-size:0.72rem;color:rgba(255,255,255,0.5);">Admin Panel</small></div>
+    </div>
+
+    <div class="sidebar-section">Overview</div>
+    <nav>
+      <a href="{% url 'dashboard:admin_home' %}" {% if request.resolver_match.url_name == 'admin_home' %}class="active"{% endif %}>🏠 Dashboard</a>
+    </nav>
+
+    <div class="sidebar-section">Manage Data</div>
+    <nav>
+      <a href="{% url 'dashboard:admin_flood_zones' %}" {% if 'flood_zone' in request.resolver_match.url_name %}class="active"{% endif %}>🌊 Flood Zones</a>
+      <a href="{% url 'dashboard:admin_water_points' %}" {% if 'water_point' in request.resolver_match.url_name %}class="active"{% endif %}>💧 Water Points</a>
+      <a href="{% url 'dashboard:admin_alerts' %}" {% if 'alert' in request.resolver_match.url_name %}class="active"{% endif %}>🚨 Alerts</a>
+      <a href="{% url 'dashboard:admin_reports' %}" {% if 'admin_report' in request.resolver_match.url_name %}class="active"{% endif %}>📋 Reports</a>
+    </nav>
+
+    <div class="sidebar-section">Public Site</div>
+    <nav>
+      <a href="{% url 'dashboard:home' %}" target="_blank">🌐 View Site</a>
+      <a href="{% url 'dashboard:flood_map' %}" target="_blank">🗺️ Flood Map</a>
+      <a href="{% url 'dashboard:management_dashboard' %}" target="_blank">📊 Management View</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Logged in as <strong style="color:#00b4d8;">{{ request.user.username }}</strong><br>
+      <a href="{% url 'dashboard:admin_logout' %}">🔴 Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="{% static 'dashboard/logo.jpeg' %}" alt="Logo" style="height:32px;width:32px;border-radius:50%;object-fit:cover;">
+        <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+      </div>
+      <div class="topbar-right">
+        <span>👤 <strong>{{ request.user.username }}</strong></span>
+        <a href="{% url 'dashboard:admin_logout' %}" style="color:#e63946;font-weight:700;text-decoration:none;font-size:0.85rem;">Logout</a>
+      </div>
+    </div>
+
+    <div class="admin-body">
+      {% for message in messages %}
+        <div class="msg-{% if message.tags == 'error' %}error{% else %}success{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — AquaShield Rwanda</title>
+  <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #03045e 0%, #0077b6 60%, #00b4d8 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .login-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 36px;
+      width: 100%; max-width: 400px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    .login-logo { text-align: center; margin-bottom: 28px; }
+    .login-logo .icon { font-size: 3rem; }
+    .login-logo h2 { font-size: 1.4rem; font-weight: 800; color: #03045e; margin: 6px 0 2px; }
+    .login-logo p { font-size: 0.85rem; color: #888; }
+    .error-msg {
+      background: #fde8ea; color: #c62828;
+      padding: 10px 14px; border-radius: 8px;
+      font-size: 0.88rem; margin-bottom: 16px;
+      border-left: 4px solid #e63946;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #03045e, #0077b6);
+      color: #fff; border: none; border-radius: 8px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .login-btn:hover { opacity: 0.88; }
+    .back-link { text-align: center; margin-top: 18px; font-size: 0.85rem; }
+    .back-link a { color: #0077b6; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="{% static 'dashboard/logo.jpeg' %}" alt="AquaShield Logo" style="height:80px;width:80px;border-radius:50%;object-fit:cover;margin:0 auto 12px;display:block;border:3px solid #e8f4fd;box-shadow:0 4px 14px rgba(0,119,182,0.2);">
+      <h2>AquaShield Rwanda</h2>
+      <p>Admin Panel — Staff Access Only</p>
+    </div>
+
+    {% for message in messages %}
+      <div class="error-msg">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter your username" autofocus required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="login-btn">🔐 Sign In to Admin Panel</button>
+    </form>
+
+    <div class="back-link">
+      <a href="{% url 'dashboard:home' %}">← Back to Public Site</a>
+    </div>
+  </div>
+</body>
+</html>

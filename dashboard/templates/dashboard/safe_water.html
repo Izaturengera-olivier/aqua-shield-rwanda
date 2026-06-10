@@ -1,0 +1,97 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}Safe Water Points — AquaShield Rwanda{% endblock %}
+
+{% block content %}
+<div class="main-content">
+  <h2 style="color:#03045e;font-size:1.5rem;font-weight:800;margin:28px 0 4px;">💧 Safe Water Points — Kigali</h2>
+  <p style="color:#666;font-size:0.9rem;margin-bottom:20px;">Find certified safe water access points and monitor contamination risks</p>
+
+  <!-- STATUS SUMMARY -->
+  <div class="stats-row" style="padding:0;margin-bottom:24px;">
+    <div class="stat-card success">
+      <div class="stat-icon">✅</div>
+      <div>
+        <div class="stat-number">{{ safe_count }}</div>
+        <div class="stat-label">Safe Points</div>
+      </div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-icon">⚠️</div>
+      <div>
+        <div class="stat-number">{{ atrisk_count }}</div>
+        <div class="stat-label">At Risk</div>
+      </div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-icon">❌</div>
+      <div>
+        <div class="stat-number">{{ unsafe_count }}</div>
+        <div class="stat-label">Unsafe Points</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP + LEGEND -->
+  <div class="two-col" style="align-items:start;margin-bottom:28px;">
+    <div class="card" style="grid-column:1/3;">
+      <div class="card-header">🗺️ Water Points Map</div>
+      <div class="card-body" style="padding:10px;">
+        <div id="water-map"></div>
+        <div style="display:flex;gap:20px;margin-top:10px;padding:0 8px;flex-wrap:wrap;">
+          <span style="display:flex;align-items:center;gap:6px;font-size:0.82rem;"><span style="width:12px;height:12px;background:#2dc653;border-radius:50%;display:inline-block;"></span> Safe</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:0.82rem;"><span style="width:12px;height:12px;background:#f4a261;border-radius:50%;display:inline-block;"></span> At Risk</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:0.82rem;"><span style="width:12px;height:12px;background:#e63946;border-radius:50%;display:inline-block;"></span> Unsafe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATER POINTS TABLE -->
+  <div class="card">
+    <div class="card-header">📋 All Water Points</div>
+    <div class="card-body" style="padding:0;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Coordinates</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for wp in water_points %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><strong>{{ wp.name }}</strong></td>
+            <td><span class="status-badge status-{% if wp.status == 'At risk' %}atrisk{% else %}{{ wp.status }}{% endif %}">{{ wp.status }}</span></td>
+            <td style="font-size:0.82rem;color:#777;">{{ wp.latitude|floatformat:4 }}, {{ wp.longitude|floatformat:4 }}</td>
+            <td style="font-size:0.88rem;">{{ wp.description }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const waterMap = L.map('water-map').setView([-1.9441, 30.0619], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(waterMap);
+
+const waterPoints = {{ water_points_json|safe }};
+waterPoints.forEach(wp => {
+  const c = wp.status === 'Safe' ? '#2dc653' : wp.status === 'Unsafe' ? '#e63946' : '#f4a261';
+  L.circleMarker([wp.latitude, wp.longitude], {
+    radius: 10, color: c, fillColor: c, fillOpacity: 0.85, weight: 2.5
+  }).bindPopup(
+    `<b>${wp.name}</b><br>Status: <b style="color:${c}">${wp.status}</b><br><small>${wp.description}</small>`
+  ).addTo(waterMap);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,760 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "admin",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "admin",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "messages",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "path",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "include",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "path",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "get_wsgi_application",
+        "importPath": "django.core.wsgi",
+        "description": "django.core.wsgi",
+        "isExtraImport": true,
+        "detail": "django.core.wsgi",
+        "documentation": {}
+    },
+    {
+        "label": "BaseCommand",
+        "importPath": "django.core.management.base",
+        "description": "django.core.management.base",
+        "isExtraImport": true,
+        "detail": "django.core.management.base",
+        "documentation": {}
+    },
+    {
+        "label": "FloodZone",
+        "importPath": "dashboard.models",
+        "description": "dashboard.models",
+        "isExtraImport": true,
+        "detail": "dashboard.models",
+        "documentation": {}
+    },
+    {
+        "label": "WaterPoint",
+        "importPath": "dashboard.models",
+        "description": "dashboard.models",
+        "isExtraImport": true,
+        "detail": "dashboard.models",
+        "documentation": {}
+    },
+    {
+        "label": "CommunityReport",
+        "importPath": "dashboard.models",
+        "description": "dashboard.models",
+        "isExtraImport": true,
+        "detail": "dashboard.models",
+        "documentation": {}
+    },
+    {
+        "label": "EmergencyAlert",
+        "importPath": "dashboard.models",
+        "description": "dashboard.models",
+        "isExtraImport": true,
+        "detail": "dashboard.models",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "AppConfig",
+        "importPath": "django.apps",
+        "description": "django.apps",
+        "isExtraImport": true,
+        "detail": "django.apps",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "render",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "get_object_or_404",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "JsonResponse",
+        "importPath": "django.http",
+        "description": "django.http",
+        "isExtraImport": true,
+        "detail": "django.http",
+        "documentation": {}
+    },
+    {
+        "label": "authenticate",
+        "importPath": "django.contrib.auth",
+        "description": "django.contrib.auth",
+        "isExtraImport": true,
+        "detail": "django.contrib.auth",
+        "documentation": {}
+    },
+    {
+        "label": "login",
+        "importPath": "django.contrib.auth",
+        "description": "django.contrib.auth",
+        "isExtraImport": true,
+        "detail": "django.contrib.auth",
+        "documentation": {}
+    },
+    {
+        "label": "logout",
+        "importPath": "django.contrib.auth",
+        "description": "django.contrib.auth",
+        "isExtraImport": true,
+        "detail": "django.contrib.auth",
+        "documentation": {}
+    },
+    {
+        "label": "login_required",
+        "importPath": "django.contrib.auth.decorators",
+        "description": "django.contrib.auth.decorators",
+        "isExtraImport": true,
+        "detail": "django.contrib.auth.decorators",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_DIR",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "BASE_DIR = Path(__file__).resolve().parent.parent\nSECRET_KEY = 'replace-this-with-a-secure-key'\nDEBUG = True\nALLOWED_HOSTS = []\nINSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "SECRET_KEY",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "SECRET_KEY = 'replace-this-with-a-secure-key'\nDEBUG = True\nALLOWED_HOSTS = []\nINSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DEBUG",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "DEBUG = True\nALLOWED_HOSTS = []\nINSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'dashboard',",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ALLOWED_HOSTS",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "ALLOWED_HOSTS = []\nINSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'dashboard',\n]",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "INSTALLED_APPS",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "INSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'dashboard',\n]\nMIDDLEWARE = [",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MIDDLEWARE",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "MIDDLEWARE = [\n    'django.middleware.security.SecurityMiddleware',\n    'django.contrib.sessions.middleware.SessionMiddleware',\n    'django.middleware.common.CommonMiddleware',\n    'django.middleware.csrf.CsrfViewMiddleware',\n    'django.contrib.auth.middleware.AuthenticationMiddleware',\n    'django.contrib.messages.middleware.MessageMiddleware',\n    'django.middleware.clickjacking.XFrameOptionsMiddleware',\n]\nROOT_URLCONF = 'aquashield.urls'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ROOT_URLCONF",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "ROOT_URLCONF = 'aquashield.urls'\nTEMPLATES = [\n    {\n        'BACKEND': 'django.template.backends.django.DjangoTemplates',\n        'DIRS': [BASE_DIR / 'dashboard' / 'templates'],\n        'APP_DIRS': True,\n        'OPTIONS': {\n            'context_processors': [\n                'django.template.context_processors.debug',\n                'django.template.context_processors.request',",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "TEMPLATES",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "TEMPLATES = [\n    {\n        'BACKEND': 'django.template.backends.django.DjangoTemplates',\n        'DIRS': [BASE_DIR / 'dashboard' / 'templates'],\n        'APP_DIRS': True,\n        'OPTIONS': {\n            'context_processors': [\n                'django.template.context_processors.debug',\n                'django.template.context_processors.request',\n                'django.contrib.auth.context_processors.auth',",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "WSGI_APPLICATION",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "WSGI_APPLICATION = 'aquashield.wsgi.application'\nDATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': BASE_DIR / 'db.sqlite3',\n    }\n}\nAUTH_PASSWORD_VALIDATORS = [\n    {\n        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DATABASES",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "DATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': BASE_DIR / 'db.sqlite3',\n    }\n}\nAUTH_PASSWORD_VALIDATORS = [\n    {\n        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',\n    },",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "AUTH_PASSWORD_VALIDATORS",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "AUTH_PASSWORD_VALIDATORS = [\n    {\n        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',\n    },\n    {\n        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',\n    },\n    {\n        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',\n    },",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "LANGUAGE_CODE",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "LANGUAGE_CODE = 'en-us'\nTIME_ZONE = 'Africa/Kigali'\nUSE_I18N = True\nUSE_L10N = True\nUSE_TZ = True\nSTATIC_URL = '/static/'\nSTATICFILES_DIRS = [BASE_DIR / 'dashboard' / 'static']\nSTATIC_ROOT = BASE_DIR / 'staticfiles'\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "TIME_ZONE",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "TIME_ZONE = 'Africa/Kigali'\nUSE_I18N = True\nUSE_L10N = True\nUSE_TZ = True\nSTATIC_URL = '/static/'\nSTATICFILES_DIRS = [BASE_DIR / 'dashboard' / 'static']\nSTATIC_ROOT = BASE_DIR / 'staticfiles'\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "USE_I18N",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "USE_I18N = True\nUSE_L10N = True\nUSE_TZ = True\nSTATIC_URL = '/static/'\nSTATICFILES_DIRS = [BASE_DIR / 'dashboard' / 'static']\nSTATIC_ROOT = BASE_DIR / 'staticfiles'\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "USE_L10N",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "USE_L10N = True\nUSE_TZ = True\nSTATIC_URL = '/static/'\nSTATICFILES_DIRS = [BASE_DIR / 'dashboard' / 'static']\nSTATIC_ROOT = BASE_DIR / 'staticfiles'\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "USE_TZ",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "USE_TZ = True\nSTATIC_URL = '/static/'\nSTATICFILES_DIRS = [BASE_DIR / 'dashboard' / 'static']\nSTATIC_ROOT = BASE_DIR / 'staticfiles'\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATIC_URL",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "STATIC_URL = '/static/'\nSTATICFILES_DIRS = [BASE_DIR / 'dashboard' / 'static']\nSTATIC_ROOT = BASE_DIR / 'staticfiles'\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATICFILES_DIRS",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "STATICFILES_DIRS = [BASE_DIR / 'dashboard' / 'static']\nSTATIC_ROOT = BASE_DIR / 'staticfiles'\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATIC_ROOT",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "STATIC_ROOT = BASE_DIR / 'staticfiles'\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_AUTO_FIELD",
+        "kind": 5,
+        "importPath": "aquashield.settings",
+        "description": "aquashield.settings",
+        "peekOfCode": "DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "aquashield.settings",
+        "documentation": {}
+    },
+    {
+        "label": "urlpatterns",
+        "kind": 5,
+        "importPath": "aquashield.urls",
+        "description": "aquashield.urls",
+        "peekOfCode": "urlpatterns = [\n    path('admin/', admin.site.urls),\n    path('', include('dashboard.urls')),\n]",
+        "detail": "aquashield.urls",
+        "documentation": {}
+    },
+    {
+        "label": "application",
+        "kind": 5,
+        "importPath": "aquashield.wsgi",
+        "description": "aquashield.wsgi",
+        "peekOfCode": "application = get_wsgi_application()",
+        "detail": "aquashield.wsgi",
+        "documentation": {}
+    },
+    {
+        "label": "Command",
+        "kind": 6,
+        "importPath": "dashboard.management.commands.seed_data",
+        "description": "dashboard.management.commands.seed_data",
+        "peekOfCode": "class Command(BaseCommand):\n    help = 'Seed initial Kigali flood zones, water points, reports, and alerts.'\n    def handle(self, *args, **options):\n        FloodZone.objects.all().delete()\n        WaterPoint.objects.all().delete()\n        CommunityReport.objects.all().delete()\n        EmergencyAlert.objects.all().delete()\n        zones = [\n            {\n                'name': 'Nyamirambo Flood Corridor',",
+        "detail": "dashboard.management.commands.seed_data",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "dashboard.migrations.0001_initial",
+        "description": "dashboard.migrations.0001_initial",
+        "peekOfCode": "class Migration(migrations.Migration):\n    initial = True\n    dependencies = [\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='CommunityReport',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('report_type', models.CharField(choices=[('Flood', 'Flood'), ('Blocked drainage', 'Blocked drainage'), ('Water contamination', 'Water contamination')], max_length=40)),",
+        "detail": "dashboard.migrations.0001_initial",
+        "documentation": {}
+    },
+    {
+        "label": "FloodZoneAdmin",
+        "kind": 6,
+        "importPath": "dashboard.admin",
+        "description": "dashboard.admin",
+        "peekOfCode": "class FloodZoneAdmin(admin.ModelAdmin):\n    list_display = ('name', 'risk_level')\n    list_filter = ('risk_level',)\n    search_fields = ('name',)\n@admin.register(WaterPoint)\nclass WaterPointAdmin(admin.ModelAdmin):\n    list_display = ('name', 'status', 'latitude', 'longitude')\n    list_filter = ('status',)\n    search_fields = ('name',)\n@admin.register(CommunityReport)",
+        "detail": "dashboard.admin",
+        "documentation": {}
+    },
+    {
+        "label": "WaterPointAdmin",
+        "kind": 6,
+        "importPath": "dashboard.admin",
+        "description": "dashboard.admin",
+        "peekOfCode": "class WaterPointAdmin(admin.ModelAdmin):\n    list_display = ('name', 'status', 'latitude', 'longitude')\n    list_filter = ('status',)\n    search_fields = ('name',)\n@admin.register(CommunityReport)\nclass CommunityReportAdmin(admin.ModelAdmin):\n    list_display = ('report_type', 'location', 'created_at')\n    list_filter = ('report_type',)\n    ordering = ('-created_at',)\n@admin.register(EmergencyAlert)",
+        "detail": "dashboard.admin",
+        "documentation": {}
+    },
+    {
+        "label": "CommunityReportAdmin",
+        "kind": 6,
+        "importPath": "dashboard.admin",
+        "description": "dashboard.admin",
+        "peekOfCode": "class CommunityReportAdmin(admin.ModelAdmin):\n    list_display = ('report_type', 'location', 'created_at')\n    list_filter = ('report_type',)\n    ordering = ('-created_at',)\n@admin.register(EmergencyAlert)\nclass EmergencyAlertAdmin(admin.ModelAdmin):\n    list_display = ('message', 'active', 'created_at')\n    list_filter = ('active',)\n    ordering = ('-created_at',)",
+        "detail": "dashboard.admin",
+        "documentation": {}
+    },
+    {
+        "label": "EmergencyAlertAdmin",
+        "kind": 6,
+        "importPath": "dashboard.admin",
+        "description": "dashboard.admin",
+        "peekOfCode": "class EmergencyAlertAdmin(admin.ModelAdmin):\n    list_display = ('message', 'active', 'created_at')\n    list_filter = ('active',)\n    ordering = ('-created_at',)",
+        "detail": "dashboard.admin",
+        "documentation": {}
+    },
+    {
+        "label": "DashboardConfig",
+        "kind": 6,
+        "importPath": "dashboard.apps",
+        "description": "dashboard.apps",
+        "peekOfCode": "class DashboardConfig(AppConfig):\n    default_auto_field = 'django.db.models.BigAutoField'\n    name = 'dashboard'",
+        "detail": "dashboard.apps",
+        "documentation": {}
+    },
+    {
+        "label": "FloodZone",
+        "kind": 6,
+        "importPath": "dashboard.models",
+        "description": "dashboard.models",
+        "peekOfCode": "class FloodZone(models.Model):\n    name = models.CharField(max_length=120)\n    description = models.TextField(blank=True)\n    risk_level = models.CharField(max_length=30, choices=[\n        ('High', 'High'),\n        ('Medium', 'Medium'),\n        ('Low', 'Low'),\n    ])\n    coordinates = models.JSONField(default=list)\n    def __str__(self):",
+        "detail": "dashboard.models",
+        "documentation": {}
+    },
+    {
+        "label": "WaterPoint",
+        "kind": 6,
+        "importPath": "dashboard.models",
+        "description": "dashboard.models",
+        "peekOfCode": "class WaterPoint(models.Model):\n    name = models.CharField(max_length=120)\n    status = models.CharField(max_length=40, choices=[\n        ('Safe', 'Safe'),\n        ('Unsafe', 'Unsafe'),\n        ('At risk', 'At risk'),\n    ])\n    latitude = models.FloatField()\n    longitude = models.FloatField()\n    description = models.TextField(blank=True)",
+        "detail": "dashboard.models",
+        "documentation": {}
+    },
+    {
+        "label": "CommunityReport",
+        "kind": 6,
+        "importPath": "dashboard.models",
+        "description": "dashboard.models",
+        "peekOfCode": "class CommunityReport(models.Model):\n    REPORT_TYPES = [\n        ('Flood', 'Flood'),\n        ('Blocked drainage', 'Blocked drainage'),\n        ('Water contamination', 'Water contamination'),\n    ]\n    report_type = models.CharField(max_length=40, choices=REPORT_TYPES)\n    location = models.CharField(max_length=160)\n    latitude = models.FloatField()\n    longitude = models.FloatField()",
+        "detail": "dashboard.models",
+        "documentation": {}
+    },
+    {
+        "label": "EmergencyAlert",
+        "kind": 6,
+        "importPath": "dashboard.models",
+        "description": "dashboard.models",
+        "peekOfCode": "class EmergencyAlert(models.Model):\n    message = models.CharField(max_length=250)\n    active = models.BooleanField(default=True)\n    created_at = models.DateTimeField(auto_now_add=True)\n    def __str__(self):\n        return self.message",
+        "detail": "dashboard.models",
+        "documentation": {}
+    },
+    {
+        "label": "app_name",
+        "kind": 5,
+        "importPath": "dashboard.urls",
+        "description": "dashboard.urls",
+        "peekOfCode": "app_name = 'dashboard'\nurlpatterns = [\n    # Public\n    path('', views.home, name='home'),\n    path('flood-map/', views.flood_map, name='flood_map'),\n    path('safe-water/', views.safe_water, name='safe_water'),\n    path('reports/', views.reports, name='reports'),\n    path('management/', views.management_dashboard, name='management_dashboard'),\n    path('api/flood-zones/', views.api_flood_zones, name='api_flood_zones'),\n    path('api/water-points/', views.api_water_points, name='api_water_points'),",
+        "detail": "dashboard.urls",
+        "documentation": {}
+    },
+    {
+        "label": "urlpatterns",
+        "kind": 5,
+        "importPath": "dashboard.urls",
+        "description": "dashboard.urls",
+        "peekOfCode": "urlpatterns = [\n    # Public\n    path('', views.home, name='home'),\n    path('flood-map/', views.flood_map, name='flood_map'),\n    path('safe-water/', views.safe_water, name='safe_water'),\n    path('reports/', views.reports, name='reports'),\n    path('management/', views.management_dashboard, name='management_dashboard'),\n    path('api/flood-zones/', views.api_flood_zones, name='api_flood_zones'),\n    path('api/water-points/', views.api_water_points, name='api_water_points'),\n    # Custom Admin — Auth",
+        "detail": "dashboard.urls",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def home(request):\n    alerts = EmergencyAlert.objects.filter(active=True).order_by('-created_at')[:5]\n    flood_zones = FloodZone.objects.all()\n    water_points = WaterPoint.objects.all()\n    total_reports = CommunityReport.objects.count()\n    context = {\n        'alerts': alerts,\n        'flood_zones': flood_zones,\n        'water_points': water_points,\n        'total_reports': total_reports,",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "flood_map",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def flood_map(request):\n    flood_zones = list(FloodZone.objects.values())\n    water_points = list(WaterPoint.objects.values())\n    reports = list(CommunityReport.objects.values('id', 'report_type', 'location', 'latitude', 'longitude', 'notes'))\n    context = {\n        'flood_zones_json': json.dumps(flood_zones),\n        'water_points_json': json.dumps(water_points),\n        'reports_json': json.dumps(reports),\n        'flood_zones': FloodZone.objects.all(),\n    }",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "safe_water",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def safe_water(request):\n    water_points = WaterPoint.objects.all()\n    context = {\n        'water_points': water_points,\n        'water_points_json': json.dumps(list(water_points.values())),\n        'safe_count': water_points.filter(status='Safe').count(),\n        'unsafe_count': water_points.filter(status='Unsafe').count(),\n        'atrisk_count': water_points.filter(status='At risk').count(),\n    }\n    return render(request, 'dashboard/safe_water.html', context)",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "reports",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def reports(request):\n    if request.method == 'POST':\n        CommunityReport.objects.create(\n            report_type=request.POST.get('report_type'),\n            location=request.POST.get('location'),\n            latitude=float(request.POST.get('latitude', -1.9441)),\n            longitude=float(request.POST.get('longitude', 30.0619)),\n            notes=request.POST.get('notes', ''),\n        )\n        return redirect('dashboard:reports')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "management_dashboard",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def management_dashboard(request):\n    all_reports = CommunityReport.objects.order_by('-created_at')\n    context = {\n        'zones': FloodZone.objects.count(),\n        'high_zones': FloodZone.objects.filter(risk_level='High').count(),\n        'safe_points': WaterPoint.objects.filter(status='Safe').count(),\n        'unsafe_points': WaterPoint.objects.filter(status='Unsafe').count(),\n        'atrisk_points': WaterPoint.objects.filter(status='At risk').count(),\n        'active_alerts': EmergencyAlert.objects.filter(active=True).count(),\n        'total_reports': all_reports.count(),",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "api_flood_zones",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def api_flood_zones(request):\n    return JsonResponse(list(FloodZone.objects.values()), safe=False)\ndef api_water_points(request):\n    return JsonResponse(list(WaterPoint.objects.values()), safe=False)\n# ──────────────────────────────────────────\n#  CUSTOM ADMIN — AUTH\n# ──────────────────────────────────────────\ndef admin_login(request):\n    if request.user.is_authenticated and request.user.is_staff:\n        return redirect('dashboard:admin_home')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "api_water_points",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def api_water_points(request):\n    return JsonResponse(list(WaterPoint.objects.values()), safe=False)\n# ──────────────────────────────────────────\n#  CUSTOM ADMIN — AUTH\n# ──────────────────────────────────────────\ndef admin_login(request):\n    if request.user.is_authenticated and request.user.is_staff:\n        return redirect('dashboard:admin_home')\n    if request.method == 'POST':\n        user = authenticate(",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_login",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_login(request):\n    if request.user.is_authenticated and request.user.is_staff:\n        return redirect('dashboard:admin_home')\n    if request.method == 'POST':\n        user = authenticate(\n            request,\n            username=request.POST.get('username'),\n            password=request.POST.get('password'),\n        )\n        if user and user.is_staff:",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_logout",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_logout(request):\n    logout(request)\n    return redirect('dashboard:admin_login')\n# ──────────────────────────────────────────\n#  CUSTOM ADMIN — PROTECTED VIEWS\n# ──────────────────────────────────────────\n@login_required(login_url='dashboard:admin_login')\ndef admin_home(request):\n    context = {\n        'zones': FloodZone.objects.count(),",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_home",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_home(request):\n    context = {\n        'zones': FloodZone.objects.count(),\n        'high_zones': FloodZone.objects.filter(risk_level='High').count(),\n        'safe_points': WaterPoint.objects.filter(status='Safe').count(),\n        'unsafe_points': WaterPoint.objects.filter(status='Unsafe').count(),\n        'atrisk_points': WaterPoint.objects.filter(status='At risk').count(),\n        'active_alerts': EmergencyAlert.objects.filter(active=True).count(),\n        'total_alerts': EmergencyAlert.objects.count(),\n        'total_reports': CommunityReport.objects.count(),",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_flood_zones",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_flood_zones(request):\n    zones = FloodZone.objects.all()\n    return render(request, 'dashboard/admin/flood_zones.html', {'zones': zones})\n@login_required(login_url='dashboard:admin_login')\ndef admin_flood_zone_add(request):\n    if request.method == 'POST':\n        FloodZone.objects.create(\n            name=request.POST.get('name'),\n            description=request.POST.get('description', ''),\n            risk_level=request.POST.get('risk_level'),",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_flood_zone_add",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_flood_zone_add(request):\n    if request.method == 'POST':\n        FloodZone.objects.create(\n            name=request.POST.get('name'),\n            description=request.POST.get('description', ''),\n            risk_level=request.POST.get('risk_level'),\n            coordinates=json.loads(request.POST.get('coordinates', '[]')),\n        )\n        messages.success(request, 'Flood zone added successfully.')\n        return redirect('dashboard:admin_flood_zones')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_flood_zone_edit",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_flood_zone_edit(request, pk):\n    zone = get_object_or_404(FloodZone, pk=pk)\n    if request.method == 'POST':\n        zone.name = request.POST.get('name')\n        zone.description = request.POST.get('description', '')\n        zone.risk_level = request.POST.get('risk_level')\n        zone.coordinates = json.loads(request.POST.get('coordinates', '[]'))\n        zone.save()\n        messages.success(request, 'Flood zone updated.')\n        return redirect('dashboard:admin_flood_zones')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_flood_zone_delete",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_flood_zone_delete(request, pk):\n    zone = get_object_or_404(FloodZone, pk=pk)\n    if request.method == 'POST':\n        zone.delete()\n        messages.success(request, 'Flood zone deleted.')\n        return redirect('dashboard:admin_flood_zones')\n    return render(request, 'dashboard/admin/confirm_delete.html', {'object': zone, 'type': 'Flood Zone'})\n# ── WATER POINTS ──\n@login_required(login_url='dashboard:admin_login')\ndef admin_water_points(request):",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_water_points",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_water_points(request):\n    points = WaterPoint.objects.all()\n    return render(request, 'dashboard/admin/water_points.html', {'points': points})\n@login_required(login_url='dashboard:admin_login')\ndef admin_water_point_add(request):\n    if request.method == 'POST':\n        WaterPoint.objects.create(\n            name=request.POST.get('name'),\n            status=request.POST.get('status'),\n            latitude=float(request.POST.get('latitude')),",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_water_point_add",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_water_point_add(request):\n    if request.method == 'POST':\n        WaterPoint.objects.create(\n            name=request.POST.get('name'),\n            status=request.POST.get('status'),\n            latitude=float(request.POST.get('latitude')),\n            longitude=float(request.POST.get('longitude')),\n            description=request.POST.get('description', ''),\n        )\n        messages.success(request, 'Water point added.')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_water_point_edit",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_water_point_edit(request, pk):\n    point = get_object_or_404(WaterPoint, pk=pk)\n    if request.method == 'POST':\n        point.name = request.POST.get('name')\n        point.status = request.POST.get('status')\n        point.latitude = float(request.POST.get('latitude'))\n        point.longitude = float(request.POST.get('longitude'))\n        point.description = request.POST.get('description', '')\n        point.save()\n        messages.success(request, 'Water point updated.')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_water_point_delete",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_water_point_delete(request, pk):\n    point = get_object_or_404(WaterPoint, pk=pk)\n    if request.method == 'POST':\n        point.delete()\n        messages.success(request, 'Water point deleted.')\n        return redirect('dashboard:admin_water_points')\n    return render(request, 'dashboard/admin/confirm_delete.html', {'object': point, 'type': 'Water Point'})\n# ── ALERTS ──\n@login_required(login_url='dashboard:admin_login')\ndef admin_alerts(request):",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_alerts",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_alerts(request):\n    alerts = EmergencyAlert.objects.order_by('-created_at')\n    return render(request, 'dashboard/admin/alerts.html', {'alerts': alerts})\n@login_required(login_url='dashboard:admin_login')\ndef admin_alert_add(request):\n    if request.method == 'POST':\n        EmergencyAlert.objects.create(\n            message=request.POST.get('message'),\n            active=request.POST.get('active') == 'on',\n        )",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_alert_add",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_alert_add(request):\n    if request.method == 'POST':\n        EmergencyAlert.objects.create(\n            message=request.POST.get('message'),\n            active=request.POST.get('active') == 'on',\n        )\n        messages.success(request, 'Alert created.')\n        return redirect('dashboard:admin_alerts')\n    return render(request, 'dashboard/admin/alert_form.html', {'action': 'Add'})\n@login_required(login_url='dashboard:admin_login')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_alert_edit",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_alert_edit(request, pk):\n    alert = get_object_or_404(EmergencyAlert, pk=pk)\n    if request.method == 'POST':\n        alert.message = request.POST.get('message')\n        alert.active = request.POST.get('active') == 'on'\n        alert.save()\n        messages.success(request, 'Alert updated.')\n        return redirect('dashboard:admin_alerts')\n    return render(request, 'dashboard/admin/alert_form.html', {'action': 'Edit', 'alert': alert})\n@login_required(login_url='dashboard:admin_login')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_alert_delete",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_alert_delete(request, pk):\n    alert = get_object_or_404(EmergencyAlert, pk=pk)\n    if request.method == 'POST':\n        alert.delete()\n        messages.success(request, 'Alert deleted.')\n        return redirect('dashboard:admin_alerts')\n    return render(request, 'dashboard/admin/confirm_delete.html', {'object': alert, 'type': 'Alert'})\n# ── REPORTS ──\n@login_required(login_url='dashboard:admin_login')\ndef admin_reports(request):",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_reports",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_reports(request):\n    all_reports = CommunityReport.objects.order_by('-created_at')\n    return render(request, 'dashboard/admin/reports.html', {'reports': all_reports})\n@login_required(login_url='dashboard:admin_login')\ndef admin_report_delete(request, pk):\n    report = get_object_or_404(CommunityReport, pk=pk)\n    if request.method == 'POST':\n        report.delete()\n        messages.success(request, 'Report deleted.')\n        return redirect('dashboard:admin_reports')",
+        "detail": "dashboard.views",
+        "documentation": {}
+    },
+    {
+        "label": "admin_report_delete",
+        "kind": 2,
+        "importPath": "dashboard.views",
+        "description": "dashboard.views",
+        "peekOfCode": "def admin_report_delete(request, pk):\n    report = get_object_or_404(CommunityReport, pk=pk)\n    if request.method == 'POST':\n        report.delete()\n        messages.success(request, 'Report deleted.')\n        return redirect('dashboard:admin_reports')\n    return render(request, 'dashboard/admin/confirm_delete.html', {'object': report, 'type': 'Community Report'})",
+        "detail": "dashboard.views",
+        "documentation": {}
+    }
+]

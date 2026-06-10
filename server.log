@@ -1,0 +1,184 @@
+Watching for file changes with StatReloader
+[05/Jun/2026 18:19:21] "GET / HTTP/1.1" 200 9631
+[05/Jun/2026 18:19:32] "GET /static/dashboard/style.css HTTP/1.1" 200 8415
+[05/Jun/2026 18:20:24] "GET / HTTP/1.1" 200 9631
+[05/Jun/2026 18:20:24] "GET /static/dashboard/style.css HTTP/1.1" 200 8415
+Not Found: /favicon.ico
+[05/Jun/2026 18:20:59] "GET /favicon.ico HTTP/1.1" 404 4060
+[05/Jun/2026 18:21:14] "GET /flood-map/ HTTP/1.1" 200 7408
+[05/Jun/2026 18:21:52] "GET /reports/ HTTP/1.1" 200 7658
+[05/Jun/2026 18:21:52] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 18:22:09] "GET /management/ HTTP/1.1" 200 10670
+[05/Jun/2026 18:26:23] "GET / HTTP/1.1" 200 9631
+[05/Jun/2026 18:26:23] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 18:26:26] "GET /management/ HTTP/1.1" 200 10670
+[05/Jun/2026 18:26:45] "GET /admin/ HTTP/1.1" 302 0
+[05/Jun/2026 18:26:45] "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4163
+[05/Jun/2026 18:26:45] "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2804
+[05/Jun/2026 18:26:45] "GET /static/admin/css/base.css HTTP/1.1" 200 22092
+[05/Jun/2026 18:26:45] "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2810
+[05/Jun/2026 18:26:45] "GET /static/admin/css/login.css HTTP/1.1" 200 951
+[05/Jun/2026 18:26:45] "GET /static/admin/js/theme.js HTTP/1.1" 200 1653
+[05/Jun/2026 18:26:45] "GET /static/admin/css/responsive.css HTTP/1.1" 200 17972
+[05/Jun/2026 18:26:45] "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+[05/Jun/2026 18:28:47] "GET / HTTP/1.1" 200 9631
+[05/Jun/2026 18:28:47] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 18:28:53] "GET /management/ HTTP/1.1" 200 10670
+[05/Jun/2026 18:28:57] "GET /admin/ HTTP/1.1" 302 0
+[05/Jun/2026 18:28:57] "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4163
+[05/Jun/2026 18:29:16] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4348
+[05/Jun/2026 18:29:36] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4348
+[05/Jun/2026 18:32:45] "GET / HTTP/1.1" 200 9631
+[05/Jun/2026 18:32:45] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 18:32:50] "GET /management/ HTTP/1.1" 200 10670
+[05/Jun/2026 18:32:55] "GET /reports/ HTTP/1.1" 200 7658
+[05/Jun/2026 18:33:11] "GET /management/ HTTP/1.1" 200 10670
+[05/Jun/2026 18:33:16] "GET /admin/ HTTP/1.1" 302 0
+[05/Jun/2026 18:33:16] "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4163
+[05/Jun/2026 18:33:33] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4348
+[05/Jun/2026 18:34:16] "POST /admin/login/?next=/admin/ HTTP/1.1" 302 0
+[05/Jun/2026 18:34:16] "GET /admin/ HTTP/1.1" 200 8726
+[05/Jun/2026 18:34:16] "GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+[05/Jun/2026 18:34:16] "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+[05/Jun/2026 18:34:16] "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+C:\Users\olivie\Desktop\AcquaShield\dashboard\views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+June 05, 2026 - 18:15:36
+Django version 5.1.6, using settings 'aquashield.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+
+Watching for file changes with StatReloader
+C:\Users\olivie\Desktop\AcquaShield\dashboard\urls.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+June 05, 2026 - 18:36:36
+Django version 5.1.6, using settings 'aquashield.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+
+Watching for file changes with StatReloader
+[05/Jun/2026 18:41:56] "GET /management/ HTTP/1.1" 200 10783
+[05/Jun/2026 18:41:56] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 18:42:00] "GET /admin/ HTTP/1.1" 200 8726
+[05/Jun/2026 18:42:43] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 18:42:48] "GET /admin-panel/login/ HTTP/1.1" 200 2472
+[05/Jun/2026 18:42:52] "POST /admin-panel/login/ HTTP/1.1" 200 2561
+[05/Jun/2026 18:43:01] "POST /admin-panel/login/ HTTP/1.1" 200 2561
+[05/Jun/2026 21:48:49] "POST /admin-panel/login/ HTTP/1.1" 200 2561
+[05/Jun/2026 21:48:49] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 21:48:58] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 21:49:14] "GET /management/ HTTP/1.1" 200 10783
+[05/Jun/2026 21:49:17] "GET /admin/ HTTP/1.1" 302 0
+[05/Jun/2026 21:49:17] "GET /admin/login/?next=/admin/ HTTP/1.1" 200 4163
+[05/Jun/2026 21:49:21] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4331
+[05/Jun/2026 21:49:25] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4331
+[05/Jun/2026 21:49:33] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4331
+[05/Jun/2026 21:49:36] "POST /admin/login/?next=/admin/ HTTP/1.1" 200 4331
+[05/Jun/2026 21:50:10] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 21:50:12] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 21:50:32] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 21:51:21] "GET /flood-map/ HTTP/1.1" 200 7521
+[05/Jun/2026 21:52:28] "GET /safe-water/ HTTP/1.1" 200 5998
+[05/Jun/2026 21:57:24] "GET /flood-map/ HTTP/1.1" 200 7521
+[05/Jun/2026 21:58:44] "GET /reports/ HTTP/1.1" 200 7771
+[05/Jun/2026 22:00:29] "POST /reports/ HTTP/1.1" 302 0
+[05/Jun/2026 22:00:29] "GET /reports/ HTTP/1.1" 200 8293
+[05/Jun/2026 22:00:49] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 22:01:03] "GET /reports/ HTTP/1.1" 200 8293
+[05/Jun/2026 22:02:12] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 22:03:03] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 22:03:16] "GET /flood-map/ HTTP/1.1" 200 7658
+[05/Jun/2026 22:03:32] "GET /safe-water/ HTTP/1.1" 200 5998
+[05/Jun/2026 22:03:44] "GET /reports/ HTTP/1.1" 200 8293
+[05/Jun/2026 22:04:22] "POST /reports/ HTTP/1.1" 302 0
+[05/Jun/2026 22:04:22] "GET /reports/ HTTP/1.1" 200 8815
+[05/Jun/2026 22:04:38] "GET /management/ HTTP/1.1" 200 11429
+[05/Jun/2026 22:05:03] "GET /admin-panel/login/ HTTP/1.1" 200 2472
+[05/Jun/2026 22:05:07] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 22:56:09] "GET /admin-panel/login/ HTTP/1.1" 200 2472
+[05/Jun/2026 22:56:09] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 22:57:21] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 22:57:24] "GET /admin-panel/login/ HTTP/1.1" 200 2472
+[05/Jun/2026 22:57:32] "POST /admin-panel/login/ HTTP/1.1" 200 2561
+[05/Jun/2026 22:57:46] "POST /admin-panel/login/ HTTP/1.1" 302 0
+[05/Jun/2026 22:57:46] "GET /admin-panel/ HTTP/1.1" 200 11554
+[05/Jun/2026 22:58:29] "GET /admin-panel/flood-zones/add/ HTTP/1.1" 200 7981
+[05/Jun/2026 22:58:38] "GET /admin-panel/water-points/ HTTP/1.1" 200 9137
+[05/Jun/2026 22:59:45] "GET /admin-panel/flood-zones/ HTTP/1.1" 200 8848
+[05/Jun/2026 22:59:48] "GET / HTTP/1.1" 200 9744
+[05/Jun/2026 22:59:56] "GET /admin-panel/login/ HTTP/1.1" 302 0
+[05/Jun/2026 22:59:56] "GET /admin-panel/ HTTP/1.1" 200 11554
+[05/Jun/2026 23:00:00] "GET /admin-panel/alerts/add/ HTTP/1.1" 200 7410
+[05/Jun/2026 23:00:41] "POST /admin-panel/alerts/add/ HTTP/1.1" 302 0
+[05/Jun/2026 23:00:41] "GET /admin-panel/alerts/ HTTP/1.1" 200 9821
+[05/Jun/2026 23:01:03] "GET / HTTP/1.1" 200 10026
+[05/Jun/2026 23:03:31] "GET /admin-panel/login/ HTTP/1.1" 302 0
+[05/Jun/2026 23:03:31] "GET /admin-panel/ HTTP/1.1" 200 11805
+[05/Jun/2026 23:03:40] "GET /admin-panel/reports/ HTTP/1.1" 200 10193
+Not Found: /.well-known/appspecific/com.chrome.devtools.json
+[05/Jun/2026 23:04:48] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 9098
+[05/Jun/2026 23:10:35] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:38] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:40] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:40] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:41] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:42] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:45] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:46] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:46] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:47] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:47] "GET /admin-panel/reports/ HTTP/1.1" 200 7276
+[05/Jun/2026 23:10:50] "GET /admin-panel/ HTTP/1.1" 200 8888
+[05/Jun/2026 23:10:53] "GET /admin-panel/flood-zones/ HTTP/1.1" 200 5931
+[05/Jun/2026 23:10:58] "GET /admin-panel/logout/ HTTP/1.1" 302 0
+[05/Jun/2026 23:10:58] "GET /admin-panel/login/ HTTP/1.1" 200 1235
+[05/Jun/2026 23:11:04] "GET /admin-panel/ HTTP/1.1" 302 0
+[05/Jun/2026 23:11:04] "GET /admin-panel/login/?next=/admin-panel/ HTTP/1.1" 200 1235
+[05/Jun/2026 23:11:07] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:11:08] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:11:09] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:11:09] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:11:12] "GET /admin-panel/login/ HTTP/1.1" 200 1235
+[05/Jun/2026 23:11:36] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:11:38] "GET /static/dashboard/style.css HTTP/1.1" 200 25053
+[05/Jun/2026 23:11:47] "GET /admin-panel/login/ HTTP/1.1" 200 1235
+[05/Jun/2026 23:12:15] "POST /admin-panel/login/ HTTP/1.1" 302 0
+[05/Jun/2026 23:12:15] "GET /admin-panel/ HTTP/1.1" 200 8888
+[05/Jun/2026 23:12:15] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 23:13:40] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:13:48] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:13:50] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:13:50] "GET / HTTP/1.1" 200 11062
+[05/Jun/2026 23:13:54] "GET /admin-panel/login/ HTTP/1.1" 200 1235
+Not Found: /.well-known/appspecific/com.chrome.devtools.json
+[05/Jun/2026 23:14:03] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 9098
+[05/Jun/2026 23:18:46] "GET /admin-panel/login/ HTTP/1.1" 200 1235
+[05/Jun/2026 23:18:50] "POST /admin-panel/login/ HTTP/1.1" 302 0
+[05/Jun/2026 23:18:50] "GET /admin-panel/ HTTP/1.1" 200 8888
+[05/Jun/2026 23:19:06] "GET /admin-panel/alerts/ HTTP/1.1" 200 6823
+[05/Jun/2026 23:19:54] "GET / HTTP/1.1" 200 10262
+[05/Jun/2026 23:19:56] "GET / HTTP/1.1" 200 10262
+[05/Jun/2026 23:21:48] "GET / HTTP/1.1" 200 10262
+[05/Jun/2026 23:21:51] "GET / HTTP/1.1" 200 10262
+[05/Jun/2026 23:22:29] "GET / HTTP/1.1" 200 10262
+[05/Jun/2026 23:33:45] "GET / HTTP/1.1" 200 10026
+[05/Jun/2026 23:33:47] "GET /static/dashboard/style.css HTTP/1.1" 200 8218
+[05/Jun/2026 23:33:58] "GET /admin-panel/login/ HTTP/1.1" 302 0
+[05/Jun/2026 23:33:58] "GET /admin-panel/ HTTP/1.1" 200 11805
+[05/Jun/2026 23:34:40] "GET /admin-panel/ HTTP/1.1" 200 11805
+[05/Jun/2026 23:34:40] "GET /static/dashboard/style.css HTTP/1.1" 200 8218
+[05/Jun/2026 23:34:48] "GET / HTTP/1.1" 200 10026
+[05/Jun/2026 23:36:26] "GET /reports/ HTTP/1.1" 200 8778
+[05/Jun/2026 23:36:26] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 23:36:36] "GET /management/ HTTP/1.1" 200 11885
+[05/Jun/2026 23:36:51] "GET /reports/ HTTP/1.1" 200 8778
+[05/Jun/2026 23:37:18] "GET /admin-panel/login/ HTTP/1.1" 302 0
+[05/Jun/2026 23:37:18] "GET /admin-panel/ HTTP/1.1" 200 11805
+[05/Jun/2026 23:42:10] "GET /admin-panel/alerts/add/ HTTP/1.1" 200 7429
+[05/Jun/2026 23:42:10] "GET /static/dashboard/style.css HTTP/1.1" 304 0
+[05/Jun/2026 23:49:18] "GET /admin-panel/alerts/ HTTP/1.1" 200 9740
+[05/Jun/2026 23:49:18] "GET /static/dashboard/style.css HTTP/1.1" 304 0

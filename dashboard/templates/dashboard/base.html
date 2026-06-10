@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AquaShield Rwanda{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav>
+  <a href="{% url 'dashboard:home' %}" class="nav-brand">
+    <img src="{% static 'dashboard/logo.jpeg' %}" alt="AquaShield Logo" style="height:38px;width:38px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);">
+    <span>Aqua</span>Shield Rwanda
+  </a>
+  <ul>
+    <li><a href="{% url 'dashboard:home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>🏠 Home</a></li>
+    <li><a href="{% url 'dashboard:flood_map' %}" {% if request.resolver_match.url_name == 'flood_map' %}class="active"{% endif %}>🗺️ Flood Map</a></li>
+    <li><a href="{% url 'dashboard:safe_water' %}" {% if request.resolver_match.url_name == 'safe_water' %}class="active"{% endif %}>💧 Safe Water</a></li>
+    <li><a href="{% url 'dashboard:reports' %}" {% if request.resolver_match.url_name == 'reports' %}class="active"{% endif %}>📋 Reports</a></li>
+    <li><a href="{% url 'dashboard:management_dashboard' %}" {% if request.resolver_match.url_name == 'management_dashboard' %}class="active"{% endif %}>📊 Dashboard</a></li>
+    <li><a href="{% url 'dashboard:admin_login' %}" style="background:rgba(230,57,70,0.18);color:#ffb3b8;">🔐 Admin</a></li>
+  </ul>
+</nav>
+
+{% if alerts %}
+<div class="alert-banner">
+  <span class="alert-icon">🚨</span>
+  <span>{{ alerts.0.message }}</span>
+  {% if alerts|length > 1 %}
+    &nbsp;|&nbsp; <strong>+{{ alerts|length|add:"-1" }} more active alert(s)</strong>
+  {% endif %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <strong>AquaShield Rwanda</strong> — Smart Flood &amp; Safe Water Resilience System &nbsp;|&nbsp;
+  SDG 6: Clean Water &amp; Sanitation &nbsp;|&nbsp; SDG 13: Climate Action &nbsp;|&nbsp;
+  Kigali, Rwanda
+</footer>
+</body>
+</html>

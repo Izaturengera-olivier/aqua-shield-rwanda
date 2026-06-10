@@ -1,0 +1,25 @@
+{% extends 'dashboard/admin/base.html' %}
+{% block title %}{{ action }} Alert{% endblock %}
+{% block page_title %}🚨 {{ action }} Alert{% endblock %}
+{% block content %}
+<div class="admin-card" style="max-width:560px;">
+  <div class="admin-card-head">{{ action }} Emergency Alert</div>
+  <div class="admin-card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Alert Message</label>
+        <textarea name="message" class="form-control" rows="3" placeholder="e.g. Flood warning issued for Nyamirambo zone." required>{{ alert.message|default:'' }}</textarea>
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+        <input type="checkbox" name="active" id="active" style="width:17px;height:17px;cursor:pointer;" {% if alert.active or action == 'Add' %}checked{% endif %}>
+        <label for="active" class="form-label" style="margin:0;cursor:pointer;">Mark as Active (displays on public site banner)</label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px;">
+        <button type="submit" class="btn btn-danger">🚨 Save Alert</button>
+        <a href="{% url 'dashboard:admin_alerts' %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

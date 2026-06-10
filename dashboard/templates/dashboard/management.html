@@ -1,0 +1,196 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}Management Dashboard — AquaShield Rwanda{% endblock %}
+
+{% block content %}
+<div class="main-content" style="max-width:1200px;">
+
+  <div style="margin:28px 0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div>
+      <h2 style="color:#03045e;font-size:1.5rem;font-weight:800;">📊 Government Management Dashboard</h2>
+      <p style="color:#666;font-size:0.9rem;">Real-time data platform for disaster management and planning authorities</p>
+    </div>
+    <div style="background:#e8f5e9;color:#1b5e20;padding:8px 18px;border-radius:20px;font-size:0.85rem;font-weight:700;">
+      🟢 System Operational
+    </div>
+  </div>
+
+  <!-- TOP STATS -->
+  <div class="stats-row" style="padding:0;margin-bottom:24px;">
+    <div class="stat-card">
+      <div class="stat-icon">🗺️</div>
+      <div>
+        <div class="stat-number">{{ zones }}</div>
+        <div class="stat-label">Total Zones</div>
+      </div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-icon">🔴</div>
+      <div>
+        <div class="stat-number">{{ high_zones }}</div>
+        <div class="stat-label">High Risk Zones</div>
+      </div>
+    </div>
+    <div class="stat-card success">
+      <div class="stat-icon">✅</div>
+      <div>
+        <div class="stat-number">{{ safe_points }}</div>
+        <div class="stat-label">Safe Water Points</div>
+      </div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-icon">❌</div>
+      <div>
+        <div class="stat-number">{{ unsafe_points }}</div>
+        <div class="stat-label">Unsafe Points</div>
+      </div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-icon">⚠️</div>
+      <div>
+        <div class="stat-number">{{ atrisk_points }}</div>
+        <div class="stat-label">At-Risk Points</div>
+      </div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-icon">🚨</div>
+      <div>
+        <div class="stat-number">{{ active_alerts }}</div>
+        <div class="stat-label">Active Alerts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW MAP + ALERTS -->
+  <div class="two-col" style="margin-bottom:24px;align-items:start;">
+    <div class="card">
+      <div class="card-header">🗺️ Live Overview Map — Kigali</div>
+      <div class="card-body" style="padding:10px;">
+        <div id="mgmt-map" style="height:360px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">🚨 Emergency Alerts</div>
+      <div class="card-body">
+        {% for alert in alerts %}
+        <div class="alert-item">
+          <div class="alert-dot {% if alert.active %}active{% endif %}" style="{% if not alert.active %}background:#ccc;{% endif %}"></div>
+          <div style="flex:1;">
+            <div style="font-size:0.92rem;font-weight:{% if alert.active %}600{% else %}400{% endif %};">{{ alert.message }}</div>
+            <div style="font-size:0.78rem;color:#999;margin-top:3px;">
+              {{ alert.created_at|date:"M d, Y H:i" }} —
+              <span style="color:{% if alert.active %}#e63946{% else %}#999{% endif %}">
+                {% if alert.active %}Active{% else %}Resolved{% endif %}
+              </span>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <p style="color:#999;font-size:0.9rem;">No alerts.</p>
+        {% endfor %}
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid #e8f4fd;">
+          <p style="font-size:0.8rem;color:#666;">To manage alerts, use the <a href="{% url 'dashboard:admin_login' %}" style="color:#0077b6;">Admin Panel</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOOD ZONES TABLE + RECENT REPORTS -->
+  <div class="two-col" style="align-items:start;margin-bottom:24px;">
+    <div class="card">
+      <div class="card-header">🌊 Flood Zone Overview</div>
+      <div class="card-body" style="padding:0;">
+        <table>
+          <thead>
+            <tr><th>Zone</th><th>Risk Level</th></tr>
+          </thead>
+          <tbody>
+            {% for zone in flood_zones %}
+            <tr>
+              <td><strong>{{ zone.name }}</strong><br><small style="color:#999;">{{ zone.description|truncatechars:50 }}</small></td>
+              <td><span class="risk-badge risk-{{ zone.risk_level }}">{{ zone.risk_level }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">📋 Recent Community Reports</div>
+      <div class="card-body" style="padding:0;">
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Location</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {% for r in recent_reports %}
+            <tr>
+              <td>
+                <span class="risk-badge {% if r.report_type == 'Flood' %}type-Flood{% elif r.report_type == 'Blocked drainage' %}type-drain{% else %}type-water{% endif %}">
+                  {{ r.report_type }}
+                </span>
+              </td>
+              <td style="font-size:0.88rem;">{{ r.location }}</td>
+              <td style="font-size:0.8rem;color:#999;">{{ r.created_at|date:"M d" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" style="text-align:center;color:#999;padding:16px;">No reports yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div style="padding:12px 16px;border-top:1px solid #e8f4fd;">
+          <a href="{% url 'dashboard:reports' %}" style="color:#0077b6;font-size:0.88rem;font-weight:600;">View all reports →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SDG ALIGNMENT SECTION -->
+  <div class="card" style="margin-bottom:28px;">
+    <div class="card-header">🎯 SDG Alignment & Project Status</div>
+    <div class="card-body">
+      <div class="three-col">
+        <div style="background:#e3f2fd;border-radius:10px;padding:16px;">
+          <div style="font-size:1.4rem;">💧</div>
+          <strong>SDG 6 — Clean Water</strong>
+          <p style="font-size:0.83rem;color:#555;margin-top:6px;">
+            {{ safe_points }} safe water points mapped. Contamination alerts enabled for {{ unsafe_points|add:atrisk_points }} at-risk locations.
+          </p>
+        </div>
+        <div style="background:#e8f5e9;border-radius:10px;padding:16px;">
+          <div style="font-size:1.4rem;">🌍</div>
+          <strong>SDG 13 — Climate Action</strong>
+          <p style="font-size:0.83rem;color:#555;margin-top:6px;">
+            {{ zones }} flood zones monitored. Early warning system active across Kigali districts.
+          </p>
+        </div>
+        <div style="background:#fff3e0;border-radius:10px;padding:16px;">
+          <div style="font-size:1.4rem;">🌳</div>
+          <strong>Ecosystem Restoration</strong>
+          <p style="font-size:0.83rem;color:#555;margin-top:6px;">
+            Tree planting initiative active along riverbanks in Nyamirambo and Gikondo zones.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const mgmtMap = L.map('mgmt-map').setView([-1.9441, 30.0619], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(mgmtMap);
+
+{% for zone in flood_zones %}
+L.polygon({{ zone.coordinates }}, {
+  color: '{{ zone.risk_level }}' === 'High' ? '#e63946' : '{{ zone.risk_level }}' === 'Medium' ? '#f4a261' : '#2dc653',
+  fillOpacity: 0.3, weight: 2
+}).bindPopup("<b>{{ zone.name }}</b><br>{{ zone.risk_level }} Risk").addTo(mgmtMap);
+{% endfor %}
+</script>
+{% endblock %}

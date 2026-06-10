@@ -1,0 +1,147 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}Community Reports — AquaShield Rwanda{% endblock %}
+
+{% block content %}
+<div class="main-content">
+  <h2 style="color:#03045e;font-size:1.5rem;font-weight:800;margin:28px 0 4px;">📋 Community Reports</h2>
+  <p style="color:#666;font-size:0.9rem;margin-bottom:20px;">Report flooding, blocked drains, or water contamination to help your community</p>
+
+  <!-- SUMMARY STATS -->
+  <div class="stats-row" style="padding:0;margin-bottom:24px;">
+    <div class="stat-card danger">
+      <div class="stat-icon">🌊</div>
+      <div>
+        <div class="stat-number">{{ summary.flood }}</div>
+        <div class="stat-label">Flood Reports</div>
+      </div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-icon">🚧</div>
+      <div>
+        <div class="stat-number">{{ summary.drainage }}</div>
+        <div class="stat-label">Blocked Drainage</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚗️</div>
+      <div>
+        <div class="stat-number">{{ summary.contamination }}</div>
+        <div class="stat-label">Water Contamination</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col" style="align-items:start;">
+    <!-- SUBMISSION FORM -->
+    <div class="card">
+      <div class="card-header">📢 Submit a Report</div>
+      <div class="card-body">
+        <form method="post" action="{% url 'dashboard:reports' %}">
+          {% csrf_token %}
+          <div class="form-group">
+            <label>Report Type</label>
+            <select name="report_type" required>
+              <option value="">— Select type —</option>
+              <option value="Flood">🌊 Flood</option>
+              <option value="Blocked drainage">🚧 Blocked Drainage</option>
+              <option value="Water contamination">⚗️ Water Contamination</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Location (Sector / Street / Landmark)</label>
+            <input type="text" name="location" placeholder="e.g. Nyamirambo market junction" required>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label>Latitude</label>
+              <input type="number" name="latitude" step="any" value="-1.9441" required>
+            </div>
+            <div class="form-group">
+              <label>Longitude</label>
+              <input type="number" name="longitude" step="any" value="30.0619" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notes / Description</label>
+            <textarea name="notes" rows="3" placeholder="Describe what you observed..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">📤 Submit Report</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- REPORTS MAP -->
+    <div class="card">
+      <div class="card-header">🗺️ Reports on Map</div>
+      <div class="card-body" style="padding:10px;">
+        <div id="report-map" style="height:380px;"></div>
+        <div style="display:flex;gap:16px;margin-top:10px;padding:0 6px;flex-wrap:wrap;font-size:0.82rem;">
+          <span><span style="color:#1565c0">●</span> Flood</span>
+          <span><span style="color:#f57f17">●</span> Blocked Drainage</span>
+          <span><span style="color:#880e4f">●</span> Water Contamination</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORTS TABLE -->
+  <div class="card" style="margin-top:28px;">
+    <div class="card-header">📄 Recent Community Reports</div>
+    <div class="card-body" style="padding:0;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Notes</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>
+              <span class="risk-badge {% if r.report_type == 'Flood' %}type-Flood{% elif r.report_type == 'Blocked drainage' %}type-drain{% else %}type-water{% endif %}">
+                {{ r.report_type }}
+              </span>
+            </td>
+            <td><strong>{{ r.location }}</strong></td>
+            <td style="font-size:0.88rem;">{{ r.notes|truncatechars:70 }}</td>
+            <td style="font-size:0.82rem;color:#999;">{{ r.created_at|date:"M d, Y" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" style="text-align:center;color:#999;padding:24px;">No reports submitted yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const reportMap = L.map('report-map').setView([-1.9441, 30.0619], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(reportMap);
+
+const reports = {{ reports_json|safe }};
+const rColors = { 'Flood': '#1565c0', 'Blocked drainage': '#f57f17', 'Water contamination': '#880e4f' };
+
+reports.forEach(r => {
+  const c = rColors[r.report_type] || '#555';
+  L.circleMarker([r.latitude, r.longitude], {
+    radius: 9, color: c, fillColor: c, fillOpacity: 0.8
+  }).bindPopup(`<b>${r.report_type}</b><br>📍 ${r.location}<br><small>${r.notes}</small>`)
+    .addTo(reportMap);
+});
+
+reportMap.on('click', e => {
+  document.querySelector('input[name="latitude"]').value = e.latlng.lat.toFixed(6);
+  document.querySelector('input[name="longitude"]').value = e.latlng.lng.toFixed(6);
+});
+</script>
+{% endblock %}

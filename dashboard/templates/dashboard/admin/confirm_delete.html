@@ -1,0 +1,20 @@
+{% extends 'dashboard/admin/base.html' %}
+{% block title %}Confirm Delete{% endblock %}
+{% block page_title %}🗑️ Confirm Delete{% endblock %}
+{% block content %}
+<div class="delete-card">
+  <div class="delete-card-head">⚠️ Confirm Deletion</div>
+  <div class="delete-card-body">
+    <div class="delete-icon">🗑️</div>
+    <h3>Delete {{ type }}?</h3>
+    <p>You are about to permanently delete <strong>{{ object }}</strong>.<br>This action cannot be undone.</p>
+    <div class="delete-actions">
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+      </form>
+      <a href="javascript:history.back()" class="btn btn-ghost">Cancel</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
